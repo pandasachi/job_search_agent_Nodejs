@@ -1,0 +1,17 @@
+import nodemailer from 'nodemailer';
+import { db } from './db.js';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export async function sendDigest(runSummary = {}) {
+  const to = process.env.DIGEST_TO || 'panda.sachi@gmail.com';
+  const required = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'];
+  const missing = required.filter(k => !process.env[k]);
+  if (missing.length) return { sent: false, reason: `Email not configured; add ${missing.join(', ')} to .env` };
+  const limit = Math.max(1, Number(process.env.MAX_DAILY_SHORTLIST || 10));
+  const jobs = db.prepare("SELECT * FROM jobs WHERE fit_score >= ? ORDER BY fit_score DESC, discovered_at DESC LIMIT ?").all(Number(process.env.MINIMUM_FIT_SCORE || 65), limit);
+  const date = new Intl.DateTimeFormat('en-IN', { timeZone: process.env.TIMEZONE || 'Asia/Kolkata', dateStyle: 'full' }).format(new Date());
+  const htmlRows = jobs.map(j => `<tr><td><b>${esc(j.priority)} · ${j.fit_score}/100</b></td><td><b>${esc(j.title || 'Role title unavailable')}</b><br>${esc(j.company || 'Company not specified')} · ${esc(j.location || 'Location not specified')}<br><a href="${esc(j.url)}">View JD / Apply</a><br><div style="margin-top:8px;color:#444">${esc((j.description || "Job description not available from source.").slice(0, 15000))}${(j.description || "").length > 15000 ? "…" : ""}</div></td><td>${esc(j.status)}</td></tr>`).join('');
+  const textRows = jobs.map(j => `${j.priority} (${j.fit_score}/100) — ${j.title || 'Role'} — ${j.company || 'Company not specified'} — ${j.location || 'Location not specified'}\nJD: ${(j.description || 'Job description not available from source.').slice(0, 15000)}\nJD / Apply: ${j.url}\n`).join('\n');
+  const transporter = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 587), secure: String(process.env.SMTP_SECURE || 'false') === 'true', auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
+  await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to, subject: `Your AI Job Search Brief — ${date} (${jobs.length} shortlisted)`, text: `AI Job Search Brief — ${date}\nDiscovered: ${runSummary.found ?? 'n/a'} | Analysed: ${runSummary.analysed ?? 'n/a'}\nNew companies added to watchlist: ${(runSummary.companiesAdded || []).join(', ') || 'None'}\n\n${textRows || 'No roles met the shortlist threshold today.'}\n\nOpen the local dashboard to review and approve application drafts.`, html: `<div style="font-family:Arial,sans-serif;max-width:760px;margin:auto"><h2>Your AI Job Search Brief</h2><p>${esc(date)}</p><p>Discovered: ${esc(runSummary.found ?? 'n/a')} · Analysed: ${esc(runSummary.analysed ?? 'n/a')}</p><p>New companies added to watchlist: ${esc((runSummary.companiesAdded || []).join(', ') || 'None')}</p><p>Top roles meeting your score threshold (${esc(process.env.MINIMUM_FIT_SCORE || 65)}+).</p><table cellpadding="10" cellspacing="0" border="1" style="border-collapse:collapse;width:100%"><tr><th>Fit</th><th>Role, JD and apply link</th><th>Status</th></tr>${htmlRows || '<tr><td colspan="3">No roles met the shortlist threshold today.</td></tr>'}</table><p>Review tailored CV, cover note and referral drafts in your local dashboard. No application has been submitted.</p></div>` });
+  return { sent: true, to, count: jobs.length };
+}

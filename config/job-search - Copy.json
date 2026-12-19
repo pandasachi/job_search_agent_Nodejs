@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "search": {
+    "primaryLocation": "Bengaluru, India",
+    "otherLocations": [
+      "Hyderabad",
+      "Pune",
+      "Mumbai",
+      "Chennai",
+      "Delhi NCR",
+      "Remote India"
+    ],
+    "includeRemote": true,
+    "minimumFitScore": 65,
+    "maxDailyShortlist": 10
+  },
+  "roleFamilies": [
+    {
+      "priority": "High",
+      "name": "Director / Head / Manager of Professional Services",
+      "keywords": [
+        "professional services",
+        "head of delivery",
+        "director delivery",
+        "implementation services",
+        "services delivery"
+      ]
+    },
+    {
+      "priority": "High",
+      "name": "Technical Account Management",
+      "keywords": [
+        "technical account manager",
+        "technical account management",
+        "Project management",
+        "Project manager",
+        "strategic account",
+        "enterprise account"
+      ]
+    },
+    {
+      "priority": "High",
+      "name": "Head of Technical Solutions",
+      "keywords": [
+        "head of technical solutions",
+        "director technical solutions",
+        "solutions engineering",
+        "technical solutions"
+      ]
+    },
+    {
+      "priority": "High",
+      "name": "Enterprise Customer Success",
+      "keywords": [
+        "enterprise customer success",
+        "customer success director",
+        "head of customer success",
+        "strategic customer success"
+      ]
+    },
+    {
+      "priority": "High",
+      "name": "Technical Delivery / Program Management",
+      "keywords": [
+        "technical delivery",
+        "program director",
+        "program management",
+        "delivery manager",
+        "transformation delivery"
+      ]
+    },
+    {
+      "priority": "High",
+      "name": "Solutions Consulting / Pre-sales",
+      "keywords": [
+        "solutions consulting",
+        "solution consultant",
+        "pre-sales",
+        "presales",
+        "solution architect"
+      ]
+    },
+    {
+      "priority": "Medium",
+      "name": "GCC Technology Leadership",
+      "keywords": [
+        "GCC technology",
+        "global capability center",
+        "technology director",
+        "site leader",
+        "engineering operations"
+      ]
+    }
+  ],
+  "companyDiscovery": {
+    "enabled": true,
+    "autoAdd": true,
+    "runEveryDays": 7,
+    "maxNewCompaniesPerRun": 8,
+    "instruction": "Find peer employers in enterprise SaaS, BFSI technology, digital transformation, IT services, customer experience platforms, workflow automation, cloud and enterprise software. Prioritise companies with substantial India/Bengaluru/Hyderabad presence and roles in professional services, technical account management, solutions, customer success, delivery, presales or GCC leadership."
+  },
+  "webSearch": {
+    "_help": "Used by the 'Search web for matching roles' button and the daily run. Companies are read from the 'companies' list below.",
+    "enabled": true,
+    "includeInDailyRun": true,
+    "maxResultsPerCompany": 5,
+    "postedWithinDays": 30,
+    "verifyLinks": true,
+    "extraInstruction": ""
+  },
+  "companies": [
+    {
+      "name": "Zoom",
+      "type": "seed",
+      "careersUrl": "https://www.careers.zoom.us/",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "TriNet",
+      "type": "seed",
+      "careersUrl": "https://jobs.trinet.com/careers",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "Freshworks",
+      "type": "seed",
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "HCLTech",
+      "type": "seed",
+      "careersUrl": "https://careers.hcltech.com/go/India/9553955/",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "Infosys",
+      "type": "seed",
+      "careersUrl": "https://career.infosys.com/",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "Wipro",
+      "type": "seed",
+      "careersUrl": "https://careers.wipro.com/content/Experienced-Professionals/?locale=en_US",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "Virtusa",
+      "type": "seed",
+      "careersUrl": "https://www.virtusa.com/careers/job-search/global/en",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "SymphonyAI",
+      "type": "seed",
+      "careersUrl": "https://jobs.symphonyai.com/jobs",
+      "source": "user",
+      "monitoring": "career-page-search"
+    },
+    {
+      "name": "ServiceNow",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Global leader in digital workflow automation with massive R&D, professional services, customer success, and delivery footprints in Bengaluru and Hyderabad.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Salesforce",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Major enterprise SaaS provider with extensive operations in India covering solutions consulting, technical account management, presales, and customer success leadership.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Adobe",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Enterprise cloud and digital experience software giant with a substantial presence in Bengaluru and Noida, offering leadership roles in delivery, technical solutions, and customer success.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "SAP",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Dominant enterprise software and BFSI technology player with massive development and consulting centers in Bengaluru, Pune, and Hyderabad driving global delivery and professional services.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Workday",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Leading enterprise cloud applications provider for finance and HR with a rapidly expanding Bengaluru office focused on professional services, customer success, and technical consulting.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Oracle",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Extensive cloud, enterprise software, and BFSI technology operations across Bengaluru, Hyderabad, and Mumbai with deep hiring needs in technical delivery, program management, and GCC leadership.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Cognizant",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Tier-1 IT services and digital transformation leader headquartered in the US with massive delivery, presales, and consulting leadership hubs across Chennai, Bengaluru, and Hyderabad.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    },
+    {
+      "name": "Genpact",
+      "type": "discovered",
+      "source": "Gemini peer-company discovery",
+      "rationale": "Global professional services and digital transformation firm with significant technology and consulting operations in Bengaluru, Hyderabad, and Gurgaon, ideal for solutions and delivery leadership.",
+      "careersUrl": null,
+      "monitoring": "web-search",
+      "discoveredAt": "2026-12-19T13:36:59.522Z"
+    }
+  ],
+  "atsBoards": [],
+  "jobFeeds": []
+}

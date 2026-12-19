@@ -1,0 +1,29 @@
+{
+  "name": "ai-job-search-agent",
+  "version": "0.1.0",
+  "description": "Approval-first AI job discovery and application preparation agent",
+  "type": "module",
+  "bin": {
+    "job-agent": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "run": "node src/cli.js run",
+    "add": "node src/cli.js add",
+    "search": "node src/cli.js search",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "better-sqlite3": "^12.4.1",
+    "cheerio": "^1.1.2",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.10",
+    "pdf-parse": "^2.4.5"
+  }
+}

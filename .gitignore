@@ -1,0 +1,9 @@
+.env
+node_modules/
+data/agent.db
+data/agent.db-shm
+data/agent.db-wal
+output/*
+!output/.gitkeep
+
+data/company-discovery-state.json
